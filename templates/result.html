@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Hasil M/M/2</title>
+  <style>
+    body{
+      font-family: Arial, sans-serif;
+      background: #f3f6ff;
+      margin:0; padding:0;
+      color:#111827;
+    }
+    .wrap{
+      width: 920px;
+      margin: 28px auto;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.10);
+      padding: 24px 26px;
+    }
+    h2{
+      text-align:center;
+      margin: 0;
+      color:#0f172a;
+    }
+    .sub{
+      text-align:center;
+      margin-top: 8px;
+      color:#475569;
+      font-size: 14px;
+    }
+
+    .summary{
+      margin-top: 16px;
+      background:#f8fbff;
+      border:1px solid #dbeafe;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .summary h3{
+      margin:0 0 10px 0;
+      color:#0b3b7a;
+      font-size: 16px;
+    }
+    .row{
+      display:flex;
+      justify-content: space-between;
+      padding: 7px 0;
+      border-bottom: 1px dashed #c7ddff;
+      font-size: 14px;
+    }
+    .row:last-child{ border-bottom:none; }
+    .row .k{ font-weight:700; color:#334155; }
+    .row .v{ font-weight:800; color:#0b3b7a; }
+
+    .divider{
+      margin: 18px 0;
+      height: 1px;
+      background: linear-gradient(to right, transparent, #cbd5e1, transparent);
+    }
+
+    .step{
+      margin-top: 14px;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .step-title{
+      background: #eef2ff;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 10px 12px;
+      font-weight: 900;
+      color:#1e3a8a;
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .num{
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:#1d4ed8;
+      color:#fff;
+      font-weight: 900;
+      flex: 0 0 auto;
+    }
+    .content{ padding: 12px 14px; }
+    .label{
+      font-weight: 900;
+      margin: 10px 0 6px 0;
+      color:#0f172a;
+    }
+
+    .math{
+      background:#ffffff;
+      border:1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: "Times New Roman", serif;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    /* pecahan bertumpuk TANPA MathJax */
+    .eq-line{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin: 6px 0;
+      flex-wrap: wrap;
+    }
+    .eq{
+      font-family: "Times New Roman", serif;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .frac{
+      display:inline-block;
+      vertical-align: middle;
+      text-align:center;
+      line-height: 1.1;
+      font-family: "Times New Roman", serif;
+      font-size: 18px;
+      min-width: 60px;
+    }
+    .frac .top{ display:block; padding: 0 10px 4px 10px; }
+    .frac .bar{ display:block; height:2px; background:#111827; margin:0 2px; }
+    .frac .bottom{ display:block; padding: 4px 10px 0 10px; }
+
+    .note{
+      margin-top: 10px;
+      background:#ecfeff;
+      border-left: 5px solid #06b6d4;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color:#0f172a;
+      font-family: Arial, sans-serif;
+    }
+    .substep{
+      margin-top: 10px;
+      background:#fff7ed;
+      border-left: 5px solid #fb923c;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-family: Arial, sans-serif;
+    }
+    .btn{
+      display:inline-block;
+      margin-top: 18px;
+      background:#1d4ed8;
+      color:#fff;
+      text-decoration:none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight:800;
+    }
+    .btn:hover{ background:#163fb4; }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <h2>Hasil Perhitungan Sistem Antrian M/M/2</h2>
+    <div class="sub">
+      Diketahui: waktu antar kedatangan = <b>{{ arrival_time|pretty }}</b> menit,
+      waktu pelayanan per pelayan = <b>{{ service_time|pretty }}</b> menit, jumlah pelayan = <b>2</b>
+    </div>
+
+    <!-- Ringkasan -->
+    <div class="summary">
+      <h3>Ringkasan Hasil Akhir</h3>
+      <div class="row"><div class="k">λ (laju kedatangan)</div><div class="v">{{ lambd|pretty }} pelanggan/menit</div></div>
+      <div class="row"><div class="k">μ (laju pelayanan/pelayan)</div><div class="v">{{ mu|pretty }} pelanggan/menit</div></div>
+      <div class="row"><div class="k">ρ (pemanfaatan pelayan)</div><div class="v">{{ rho|pretty }} ({{ (rho*100)|pretty }}%)</div></div>
+      <div class="row"><div class="k">W (waktu dalam sistem)</div><div class="v">{{ W|pretty }} menit</div></div>
+      <div class="row"><div class="k">Wq (waktu dalam antrian)</div><div class="v">{{ Wq|pretty }} menit</div></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- 1 -->
+    <div class="step">
+      <div class="step-title"><div class="num">1</div> Menentukan laju kedatangan (λ)</div>
+      <div class="content">
+        <div class="label">Perhitungan:</div>
+        <div class="math">
+          <div class="eq-line">
+            <span class="eq">λ =</span>
+            <span class="frac">
+              <span class="top">1</span><span class="bar"></span><span class="bottom">waktu antar kedatangan</span>
+            </span>
+          </div>
+          <div class="eq-line">
+            <span class="eq">=</span>
+            <span class="frac">
+              <span class="top">1</span><span class="bar"></span><span class="bottom">{{ arrival_time|pretty }}</span>
+            </span>
+          </div>
+          <div class="eq-line">
+            <span class="eq">=</span>
+            <span class="eq">{{ lambd|pretty }} pelanggan/menit</span>
+          </div>
+        </div>
+
+        <div class="note">Artinya: rata-rata 1 pelanggan datang setiap {{ arrival_time|pretty }} menit.</div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="step">
+      <div class="step-title"><div class="num">2</div> Menentukan laju pelayanan per pelayan (μ)</div>
+      <div class="content">
+        <div class="label">Perhitungan:</div>
+        <div class="math">
+          <div class="eq-line">
+            <span class="eq">μ =</span>
+            <span class="frac">
+              <span class="top">1</span><span class="bar"></span><span class="bottom">waktu pelayanan</span>
+            </span>
+          </div>
+          <div class="eq-line">
+            <span class="eq">=</span>
+            <span class="frac">
+              <span class="top">1</span><span class="bar"></span><span class="bottom">{{ service_time|pretty }}</span>
+            </span>
+          </div>
+          <div class="eq-line">
+            <span class="eq">=</span>
+            <span class="eq">{{ mu|pretty }} pelanggan/menit</span>
+          </div>
+        </div>
+
+        <div class="note">Artinya: setiap pelayan melayani 1 pelanggan dalam {{ service_time|pretty }} menit.</div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="step">
+      <div class="step-title"><div class="num">3</div> Menghitung tingkat pemanfaatan pelayan (ρ)</div>
+      <div class="content">
+        <div class="label">Perhitungan:</div>
+        <div class="math">
+          <div class="eq-line">
+            <span class="eq">ρ =</span>
+            <span class="frac">
+              <span class="top">λ</span><span class="bar"></span><span class="bottom">2μ</span>
+            </span>
+          </div>
+          <div class="eq-line">
+            <span class="eq">=</span>
+            <span class="frac">
+              <span class="top">{{ lambd|pretty }}</span><span class="bar"></span><span class="bottom">{{ (2*mu)|pretty }}</span>
+            </span>
+          </div>
+          <div class="eq-line">
+            <span class="eq">=</span>
+            <span class="eq">{{ rho|pretty }}</span>
+          </div>
+        </div>
+
+        <div class="note">Pemanfaatan pelayan = {{ (rho*100)|pretty }}% dan sistem stabil karena ρ &lt; 1.</div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="step">
+      <div class="step-title"><div class="num">4</div> Waktu rata-rata dalam sistem (W)</div>
+      <div class="content">
+        <div class="label">Perhitungan:</div>
+        <div class="math">
+          <div class="eq-line">
+            <span class="eq">W =</span>
+            <span class="frac">
+              <span class="top">1</span><span class="bar"></span><span class="bottom">(μ − λ/2)</span>
+            </span>
+          </div>
+
+          <div class="eq-line">
+            <span class="eq">μ − λ/2 =</span>
+            <span class="eq">{{ mu|pretty }} − {{ lambd_over_2|pretty }} = {{ mu_minus_l_over_2|pretty }}</span>
+          </div>
+
+          <div class="eq-line">
+            <span class="eq">W =</span>
+            <span class="frac">
+              <span class="top">1</span><span class="bar"></span><span class="bottom">{{ mu_minus_l_over_2|pretty }}</span>
+            </span>
+          </div>
+
+          <div class="eq-line">
+            <span class="eq">=</span>
+            <span class="eq">{{ W|pretty }} menit</span>
+          </div>
+        </div>
+
+        <div class="note">W adalah waktu menunggu + waktu pelayanan.</div>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="step">
+      <div class="step-title"><div class="num">5</div> Waktu rata-rata dalam antrian (Wq)</div>
+      <div class="content">
+        <div class="label">Rumus:</div>
+        <div class="math">
+          <div class="eq-line">
+            <span class="eq">Wq =</span>
+            <span class="frac">
+              <span class="top">λ²</span><span class="bar"></span><span class="bottom">2μ(μ − λ/2)</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="substep"><b>Langkah 1:</b> Hitung λ²
+          <div class="math">
+            <div class="eq-line">
+              <span class="eq">λ² = ({{ lambd|pretty }})² = {{ lambd_sq|pretty(6) }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="substep"><b>Langkah 2:</b> Hitung penyebut 2μ(μ − λ/2)
+          <div class="math">
+            <div class="eq-line">
+              <span class="eq">2μ(μ − λ/2) = 2 × {{ mu|pretty }} × {{ mu_minus_l_over_2|pretty }} = {{ denom_wq|pretty(6) }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="substep"><b>Langkah 3:</b> Hitung Wq
+          <div class="math">
+            <div class="eq-line">
+              <span class="eq">Wq =</span>
+              <span class="frac">
+                <span class="top">{{ lambd_sq|pretty(6) }}</span><span class="bar"></span><span class="bottom">{{ denom_wq|pretty(6) }}</span>
+              </span>
+            </div>
+            <div class="eq-line">
+              <span class="eq">=</span>
+              <span class="eq">{{ Wq|pretty }} menit</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="note">Wq hanya waktu menunggu sebelum dilayani (≈ {{ (Wq*60)|pretty }} detik).</div>
+      </div>
+    </div>
+
+    <a class="btn" href="/">⬅ Kembali</a>
+  </div>
+</body>
+</html>

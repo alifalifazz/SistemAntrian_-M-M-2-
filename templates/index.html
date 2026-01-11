@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Sistem Antrian M/M/2</title>
+
+<style>
+:root{
+  --primary:#2563eb;
+  --bg:#f1f5f9;
+  --card:#ffffff;
+  --text:#0f172a;
+  --muted:#64748b;
+}
+
+body{
+  margin:0;
+  font-family: system-ui, Arial, sans-serif;
+  background: linear-gradient(135deg, #e0f2fe, #eef2ff);
+  color:var(--text);
+}
+
+.container{
+  width:420px;
+  margin:90px auto;
+  background:var(--card);
+  padding:28px;
+  border-radius:16px;
+  box-shadow:0 20px 40px rgba(0,0,0,.12);
+}
+
+h2{
+  text-align:center;
+  margin:0 0 6px 0;
+}
+
+p{
+  text-align:center;
+  font-size:14px;
+  color:var(--muted);
+  margin-bottom:22px;
+}
+
+label{
+  font-weight:600;
+  font-size:14px;
+}
+
+input{
+  width:100%;
+  padding:10px 12px;
+  margin-top:6px;
+  margin-bottom:16px;
+  border-radius:10px;
+  border:1px solid #cbd5e1;
+  box-sizing:border-box;
+}
+
+input:focus{
+  outline:none;
+  border-color:var(--primary);
+}
+
+button{
+  width:100%;
+  padding:12px;
+  background:var(--primary);
+  color:#fff;
+  border:none;
+  border-radius:12px;
+  font-size:15px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#1e40af;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+  <h2>Kalkulator Antrian M/M/2</h2>
+  <p>
+    Masukkan waktu antar kedatangan dan waktu pelayanan
+    untuk menghitung sistem antrian dua pelayan.
+  </p>
+
+  <form action="/result" method="post">
+    <label>Waktu antar kedatangan (menit)</label>
+    <input type="number" step="any" name="arrival_time" placeholder="contoh: 4" required>
+
+    <label>Waktu pelayanan per pelayan (menit)</label>
+    <input type="number" step="any" name="service_time" placeholder="contoh: 3" required>
+
+    <button type="submit">Hitung</button>
+  </form>
+</div>
+</body>
+</html>
